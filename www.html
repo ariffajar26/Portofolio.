@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arif Fajar — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ─── RESET & ROOT ─── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --paper:#faf8f4;--paper2:#f3f0eb;
+  --ink:#1c1a18;--ink2:#3a3733;
+  --stone:#b5a898;--stone2:#cdc3b8;
+  --accent:#8c6b4a;--rule:rgba(28,26,24,0.1);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',sans-serif;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 52px;background:rgba(250,248,244,0.93);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--rule);}
+.logo{font-family:var(--serif);font-size:1.1rem;font-style:italic;color:var(--ink);cursor:pointer;background:none;border:none;}
+.nav-links{display:flex;gap:32px;align-items:center;}
+.nav-links button{font-family:var(--sans);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--stone);background:none;border:none;cursor:pointer;position:relative;transition:color .3s;padding:0;}
+.nav-links button::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--accent);transition:width .3s;}
+.nav-links button:hover,.nav-links button.active{color:var(--ink);}
+.nav-links button:hover::after,.nav-links button.active::after{width:100%;}
+.hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
+.hbg span{display:block;width:22px;height:1.5px;background:var(--ink);transition:all .3s;}
+.hbg.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hbg.open span:nth-child(2){opacity:0;}
+.hbg.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.mob{display:none;flex-direction:column;position:fixed;top:64px;left:0;right:0;z-index:199;background:rgba(250,248,244,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--rule);}
+.mob.show{display:flex;}
+.mob button{font-family:var(--sans);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--stone);background:none;border:none;border-bottom:1px solid var(--rule);text-align:left;cursor:pointer;padding:15px 24px;transition:color .2s;}
+.mob button:last-child{border-bottom:none;}
+.mob button:hover,.mob button.active{color:var(--ink);}
+
+/* ─── PAGE SYSTEM ─── */
+.page{display:none;}
+.page.active{display:block;animation:fadeUp .5s cubic-bezier(.16,1,.3,1) both;}
+footer{padding:20px 52px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;}
+footer span{font-family:var(--sans);font-size:.6rem;letter-spacing:.12em;color:var(--stone);font-weight:300;}
+
+/* ─── HOME ─── */
+#pg-home{padding-top:64px;min-height:100vh;}
+.home-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 64px);}
+.home-left{padding:72px 52px;display:flex;flex-direction:column;justify-content:center;}
+.eyebrow{font-family:var(--sans);font-size:.64rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:32px;display:flex;align-items:center;gap:14px;opacity:0;animation:fadeUp .9s .1s cubic-bezier(.16,1,.3,1) forwards;}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--accent);flex-shrink:0;}
+.hero-name{font-family:var(--serif);font-size:clamp(3.5rem,6vw,6rem);font-weight:300;line-height:1.0;letter-spacing:-.02em;opacity:0;animation:fadeUp .9s .2s cubic-bezier(.16,1,.3,1) forwards;}
+.hero-name em{font-style:italic;color:var(--accent);}
+.hero-rule{width:48px;height:1px;background:var(--stone2);margin:36px 0;opacity:0;animation:fadeUp .9s .3s cubic-bezier(.16,1,.3,1) forwards;}
+.hero-desc{font-size:.95rem;line-height:1.95;color:var(--ink2);max-width:400px;font-weight:300;opacity:0;animation:fadeUp .9s .4s cubic-bezier(.16,1,.3,1) forwards;}
+.hero-cta{display:flex;align-items:center;gap:28px;margin-top:48px;flex-wrap:wrap;opacity:0;animation:fadeUp .9s .5s cubic-bezier(.16,1,.3,1) forwards;}
+.btn-main{font-family:var(--sans);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--paper);background:var(--ink);padding:14px 32px;border:1.5px solid var(--ink);transition:all .3s;cursor:pointer;}
+.btn-main:hover{background:transparent;color:var(--ink);}
+.btn-ghost{font-family:var(--sans);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--stone);background:none;border:none;cursor:pointer;transition:color .3s;display:inline-flex;align-items:center;gap:8px;padding:0;}
+.btn-ghost::after{content:'→';transition:transform .3s;}
+.btn-ghost:hover{color:var(--ink);}
+.btn-ghost:hover::after{transform:translateX(4px);}
+.stack{display:flex;gap:14px;flex-wrap:wrap;margin-top:52px;padding-top:36px;border-top:1px solid var(--rule);opacity:0;animation:fadeUp .9s .6s cubic-bezier(.16,1,.3,1) forwards;}
+.stack-item{font-family:var(--sans);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--stone);}
+.home-right{border-left:1px solid var(--rule);display:flex;flex-direction:column;}
+.panel{flex:1;display:flex;flex-direction:column;border-bottom:1px solid var(--rule);background:none;border-left:none;border-right:none;border-top:none;text-align:left;color:var(--ink);padding:44px 48px;position:relative;overflow:hidden;transition:background .4s;opacity:0;cursor:pointer;}
+.panel:nth-child(1){animation:fadeUp .9s .25s cubic-bezier(.16,1,.3,1) forwards;}
+.panel:nth-child(2){animation:fadeUp .9s .37s cubic-bezier(.16,1,.3,1) forwards;}
+.panel:nth-child(3){animation:fadeUp .9s .49s cubic-bezier(.16,1,.3,1) forwards;}
+.panel:nth-child(4){animation:fadeUp .9s .61s cubic-bezier(.16,1,.3,1) forwards;border-bottom:none;}
+.panel::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:bottom;transition:transform .4s cubic-bezier(.16,1,.3,1);}
+.panel:hover{background:var(--paper2);}
+.panel:hover::before{transform:scaleY(1);}
+.panel:hover .p-num{color:var(--accent);}
+.panel:hover .p-arr{opacity:1;transform:translate(4px,-4px);}
+.p-num{font-family:var(--serif);font-size:.78rem;font-style:italic;color:var(--stone2);margin-bottom:14px;transition:color .3s;}
+.p-title{font-family:var(--serif);font-size:1.9rem;font-weight:300;line-height:1.1;flex:1;}
+.p-desc{font-size:.8rem;line-height:1.7;color:var(--stone);margin-top:10px;font-weight:300;}
+.p-arr{font-size:1rem;color:var(--accent);margin-top:16px;opacity:0;transition:all .3s;align-self:flex-end;}
+
+/* ─── ABOUT ─── */
+#pg-about{padding-top:64px;}
+.ab-hero{padding:68px 52px 52px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;}
+.kicker{font-family:var(--sans);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;}
+.heading{font-family:var(--serif);font-size:clamp(2.6rem,5vw,4.8rem);font-weight:300;line-height:1.0;letter-spacing:-.02em;}
+.heading em{font-style:italic;color:var(--accent);}
+.ab-intro{font-size:.95rem;line-height:1.95;color:var(--ink2);font-weight:300;}
+.ab-body{display:grid;grid-template-columns:2fr 1fr;}
+.main-col{padding:56px 52px;border-right:1px solid var(--rule);}
+.sec{font-family:var(--sans);font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--stone);margin-bottom:22px;}
+
+/* PHOTO SECTION (CLEAN) */
+.photo-section{margin-bottom:52px;}
+.photo-box{width:220px;height:280px;background:var(--paper2);border:1px solid var(--stone2);border-radius:4px;overflow:hidden;}
+.photo-box img{width:100%;height:100%;object-fit:cover;display:block;}
+
+.bio{font-size:.93rem;line-height:2;color:var(--ink2);font-weight:300;margin-bottom:48px;}
+.bio strong{color:var(--ink);font-weight:400;}
+.tl .tl-item{padding:16px 0;border-bottom:1px solid var(--rule);}
+.tl .tl-item:last-child{border-bottom:none;}
+.tl-year{font-family:var(--serif);font-size:.8rem;font-style:italic;color:var(--accent);margin-bottom:3px;}
+.tl-role{font-size:.88rem;font-weight:400;margin-bottom:2px;}
+.tl-where{font-size:.76rem;color:var(--stone);}
+.sidebar-col{padding:56px 40px;background:var(--paper2);}
+.stat{margin-bottom:36px;}
+.stat-n{font-family:var(--serif);font-size:3.2rem;font-weight:300;line-height:1;color:var(--ink);margin-bottom:4px;}
+.stat-n em{font-style:italic;color:var(--accent);}
+.stat-l{font-family:var(--sans);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);}
+.info-item{padding:13px 0;border-bottom:1px solid var(--rule);}
+.info-item:last-child{border-bottom:none;}
+.info-l{font-family:var(--sans);font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--stone);margin-bottom:3px;}
+.info-v{font-size:.88rem;font-weight:400;color:var(--ink);}
+
+/* ─── WORK ─── */
+#pg-work{padding-top:64px;}
+.wk-hero{padding:68px 52px 52px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:flex-end;}
+.proj-count{font-family:var(--serif);font-size:.85rem;font-style:italic;color:var(--stone);padding-bottom:8px;}
+.entry{display:grid;grid-template-columns:52px 1fr 24px;align-items:start;gap:40px;padding:44px 52px;border-bottom:1px solid var(--rule);background:none;border-left:none;border-right:none;border-top:none;width:100%;text-align:left;color:var(--ink);position:relative;overflow:hidden;transition:background .35s;cursor:pointer;}
+.entry::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:bottom;transition:transform .4s cubic-bezier(.16,1,.3,1);}
+.entry:hover{background:var(--paper2);}
+.entry:hover::before{transform:scaleY(1);}
+.entry:hover .arr{opacity:1;transform:translate(3px,-3px);}
+.num{font-family:var(--serif);font-size:.9rem;font-style:italic;color:var(--stone2);padding-top:4px;}
+.e-title{font-family:var(--serif);font-size:1.65rem;font-weight:300;letter-spacing:-.01em;margin-bottom:10px;}
+.e-desc{font-size:.86rem;line-height:1.8;color:var(--ink2);font-weight:300;margin-bottom:14px;max-width:580px;}
+.tags{display:flex;gap:7px;flex-wrap:wrap;}
+.tag{font-family:var(--sans);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--stone);border:1px solid var(--stone2);padding:4px 9px;}
+.arr{font-size:1rem;color:var(--accent);opacity:0;transition:all .3s;padding-top:6px;}
+
+/* ─── SKILLS ─── */
+#pg-skills{padding-top:64px;}
+.sk-hero{padding:68px 52px 52px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;}
+.sk-intro{font-size:.95rem;line-height:1.95;color:var(--ink2);font-weight:300;}
+.sk-body{display:grid;grid-template-columns:2fr 1fr;}
+.sk-main{padding:56px 52px;border-right:1px solid var(--rule);}
+.sec-ln{font-family:var(--sans);font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--stone);margin-bottom:22px;display:flex;align-items:center;gap:16px;}
+.sec-ln::after{content:'';flex:1;height:1px;background:var(--rule);}
+.cat{margin-bottom:44px;}
+.skill-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--rule);margin-bottom:16px;}
+.skill-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.sname{font-family:var(--serif);font-size:1.05rem;font-weight:300;}
+.slevel{font-family:var(--sans);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);}
+.strack{grid-column:1/-1;height:1px;background:var(--rule);margin-top:-8px;position:relative;}
+.sfill{position:absolute;left:0;top:0;height:1px;background:var(--accent);width:0;transition:width 1.2s cubic-bezier(.16,1,.3,1);}
+.sk-side{padding:56px 40px;background:var(--paper2);}
+.tool-item{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--rule);}
+.tool-item:last-child{border-bottom:none;}
+.tname{font-family:var(--serif);font-size:.95rem;font-weight:300;}
+.tbadge{font-family:var(--sans);font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);border:1px solid var(--stone2);padding:3px 8px;}
+.tbadge.used{border-color:var(--accent);color:var(--accent);}
+
+/* ─── CERTIFICATIONS ─── */
+.cert-section{padding:56px 52px;border-top:1px solid var(--rule);}
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px;}
+.cert-card{border:1px solid var(--rule);background:var(--paper2);padding:0;overflow:hidden;transition:box-shadow .3s;text-decoration:none;color:inherit;display:block;}
+.cert-card:hover{box-shadow:0 4px 24px rgba(28,26,24,0.08);}
+.cert-img{width:100%;height:180px;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--rule);}
+.cert-info{padding:20px 24px;}
+.cert-title{font-family:var(--serif);font-size:1.1rem;font-weight:300;margin-bottom:6px;}
+.cert-issuer{font-family:var(--sans);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;}
+.cert-date{font-family:var(--sans);font-size:.6rem;color:var(--stone);}
+@media(max-width:860px){
+  .cert-section{padding:40px 20px;}
+  .cert-grid{grid-template-columns:1fr;}
+}
+
+/* ─── CONTACT ─── */
+#pg-contact{padding-top:64px;min-height:100vh;display:flex;flex-direction:column;}
+.ct-wrap{display:grid;grid-template-columns:1fr 1fr;flex:1;}
+.ct-left{padding:72px 52px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--rule);}
+.big{font-family:var(--serif);font-size:clamp(2.6rem,4.5vw,4.4rem);font-weight:300;line-height:1.05;letter-spacing:-.02em;margin-bottom:8px;}
+.big em{font-style:italic;color:var(--accent);display:block;}
+.note{font-size:.88rem;line-height:1.9;color:var(--stone);max-width:340px;margin:24px 0 44px;font-weight:300;}
+.email-link{font-family:var(--serif);font-size:1.15rem;font-style:italic;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--stone2);padding-bottom:7px;display:inline-block;transition:border-color .3s,color .3s;margin-bottom:48px;word-break:break-all;}
+.email-link:hover{color:var(--accent);border-color:var(--accent);}
+.soc-list{display:flex;flex-direction:column;}
+.soc{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);transition:padding-left .3s;}
+.soc:hover{padding-left:8px;}
+.soc:hover .sn{color:var(--accent);}
+.sn{font-size:.86rem;font-weight:400;transition:color .3s;}
+.sh{font-family:var(--sans);font-size:.68rem;color:var(--stone);letter-spacing:.04em;}
+.ct-right{padding:72px 52px;background:var(--paper2);display:flex;flex-direction:column;justify-content:center;}
+.fhead{font-family:var(--serif);font-size:1.4rem;font-style:italic;font-weight:300;color:var(--ink);margin-bottom:40px;}
+.fg{margin-bottom:26px;}
+.fl{display:block;font-family:var(--sans);font-size:.56rem;letter-spacing:.28em;text-transform:uppercase;color:var(--stone);margin-bottom:9px;}
+.fi,.ft{width:100%;background:transparent;border:none;border-bottom:1px solid var(--stone2);padding:9px 0 11px;font-family:var(--sans);font-size:.9rem;color:var(--ink);font-weight:300;outline:none;transition:border-color .3s;-webkit-appearance:none;}
+.fi:focus,.ft:focus{border-color:var(--accent);}
+.fi::placeholder,.ft::placeholder{color:var(--stone2);}
+.ft{resize:none;height:90px;}
+.fsub{font-family:var(--sans);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--paper);background:var(--ink);border:1.5px solid var(--ink);padding:15px 36px;cursor:pointer;transition:all .3s;margin-top:8px;}
+.fsub:hover{background:transparent;color:var(--ink);}
+.ok{display:none;margin-top:16px;padding:18px;border:1px solid var(--rule);font-family:var(--serif);font-style:italic;font-size:.95rem;color:var(--ink2);line-height:1.7;}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:860px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .hbg{display:flex;}
+  footer{padding:16px 20px;flex-direction:column;gap:4px;text-align:center;}
+  .home-wrap{grid-template-columns:1fr;}
+  .home-left{padding:52px 20px;border-bottom:1px solid var(--rule);}
+  .home-right{border-left:none;}
+  .panel{padding:32px 20px;}
+  .p-title{font-size:1.5rem;}
+  .ab-hero{grid-template-columns:1fr;padding:44px 20px 36px;gap:20px;}
+  .ab-body{grid-template-columns:1fr;}
+  .main-col{padding:40px 20px;border-right:none;border-bottom:1px solid var(--rule);}
+  .sidebar-col{padding:40px 20px;}
+  .photo-box{width:180px;height:220px;}
+  .wk-hero{padding:44px 20px 36px;flex-direction:column;align-items:flex-start;gap:10px;}
+  .entry{grid-template-columns:36px 1fr;gap:18px;padding:32px 20px;}
+  .arr{display:none;}
+  .sk-hero{grid-template-columns:1fr;padding:44px 20px 36px;gap:20px;}
+  .sk-body{grid-template-columns:1fr;}
+  .sk-main{padding:40px 20px;border-right:none;border-bottom:1px solid var(--rule);}
+  .sk-side{padding:40px 20px;}
+  .ct-wrap{grid-template-columns:1fr;}
+  .ct-left{padding:52px 20px;border-right:none;border-bottom:1px solid var(--rule);}
+  .ct-right{padding:52px 20px;}
+}
+</style>
+
+</head>
+<body>
+
+<nav>
+  <button class="logo" onclick="go('home')">Arif Fajar</button>
+  <div class="nav-links">
+    <button id="n-home" class="active" onclick="go('home')">Beranda</button>
+    <button id="n-about" onclick="go('about')">Tentang</button>
+    <button id="n-work" onclick="go('work')">Karya</button>
+    <button id="n-skills" onclick="go('skills')">Keahlian</button>
+    <button id="n-certs" onclick="go('certs')">Sertifikasi</button>
+    <button id="n-contact" onclick="go('contact')">Kontak</button>
+  </div>
+  <button class="hbg" id="hbg" onclick="toggleNav()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob" id="mob">
+  <button id="m-home" class="active" onclick="go('home');toggleNav()">Beranda</button>
+  <button id="m-about" onclick="go('about');toggleNav()">Tentang</button>
+  <button id="m-work" onclick="go('work');toggleNav()">Karya</button>
+  <button id="m-skills" onclick="go('skills');toggleNav()">Keahlian</button>
+  <button id="m-certs" onclick="go('certs');toggleNav()">Sertifikasi</button>
+  <button id="m-contact" onclick="go('contact');toggleNav()">Kontak</button>
+</div>
+
+<div id="pg-home" class="page active">
+  <div class="home-wrap">
+    <div class="home-left">
+      <div class="eyebrow">FiveM Dev · Minecraft Modder</div>
+      <h1 class="hero-name">Arif<br><em>Fajar</em></h1>
+      <div class="hero-rule"></div>
+      <p class="hero-desc">Seorang siswa SMKN 7 Pekanbaru dari jurusan PPLG. Memulai perjalanan dengan mengeksplorasi server FiveM, membangun server publik Minecraft, hingga menjadi modder. Saat ini sedang mendalami dunia pengembangan perangkat lunak.</p>
+      <div class="hero-cta">
+        <button class="btn-main" onclick="go('work')">Lihat Portofolio</button>
+        <button class="btn-ghost" onclick="go('contact')">Hubungi saya</button>
+      </div>
+      <div class="stack">
+        <span class="stack-item">Lua / FiveM</span><span class="stack-item">·</span>
+        <span class="stack-item">Minecraft</span><span class="stack-item">·</span>
+        <span class="stack-item">Node.js</span><span class="stack-item">·</span>
+        <span class="stack-item">HTML / CSS</span><span class="stack-item">·</span>
+        <span class="stack-item">Linux</span>
+      </div>
+    </div>
+    <div class="home-right">
+      <button class="panel" onclick="go('about')">
+        <div class="p-num">i. Profil</div>
+        <div class="p-title">Mengenai<br>Diri Saya</div>
+        <p class="p-desc">Dari pengelolaan server FiveM hingga pengembangan mod Minecraft — perjalanan saya dalam dunia teknologi.</p>
+        <div class="p-arr">↗</div>
+      </button>
+      <button class="panel" onclick="go('work')">
+        <div class="p-num">ii. Proyek</div>
+        <div class="p-title">Karya<br>Pilihan</div>
+        <p class="p-desc">Kumpulan proyek mulai dari server publik, resource FiveM, hingga pengembangan web.</p>
+        <div class="p-arr">↗</div>
+      </button>
+      <button class="panel" onclick="go('skills')">
+        <div class="p-num">iii. Keahlian</div>
+        <div class="p-title">Kemampuan<br>Teknis</div>
+        <p class="p-desc">Daftar teknologi yang saya gunakan secara aktif dalam berbagai proyek nyata.</p>
+        <div class="p-arr">↗</div>
+      </button>
+      <button class="panel" onclick="go('contact')">
+        <div class="p-num">iv. Kontak</div>
+        <div class="p-title">Mari<br>Berdiskusi</div>
+        <p class="p-desc">Tertarik untuk kolaborasi server atau sekadar berdiskusi mengenai pemrograman?</p>
+        <div class="p-arr">↗</div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="pg-about" class="page">
+  <div class="ab-hero">
+    <div>
+      <div class="kicker">Mengenai Saya</div>
+      <h1 class="heading">Salam,<br>Saya <em>Arif.</em></h1>
+    </div>
+    <p class="ab-intro">Saya merupakan siswa SMKN 7 Pekanbaru jurusan PPLG. Ketertarikan saya pada dunia infrastruktur dimulai dari FiveM, yang kemudian membawa saya ke ekosistem Minecraft.</p>
+  </div>
+  <div class="ab-body">
+    <div class="main-col">
+      <div class="photo-section">
+        <div class="sec">Foto Profil</div>
+        <div class="photo-box">
+          <img src="IMG-20260408-WA0002.jpg" alt="Arif Fajar">
+        </div>
+      </div>
+      <div class="sec">Biografi Ringkas</div>
+      <p class="bio">
+        Saya <strong>Arif Fajar</strong>, siswa kelas X di SMKN 7 Pekanbaru. Pengalaman saya di dunia IT tidak hanya bersumber dari pendidikan formal, melainkan bermula dari minat pada <strong>pengelolaan server game</strong>.<br><br>
+        Saya sempat berperan sebagai <strong>Developer Server FiveM</strong>, menangani skrip Lua, pembuatan resource kustom, serta pemeliharaan stabilitas server untuk komunitas pemain.<br><br>
+        Selain itu, saya berpengalaman membangun <strong>server publik Minecraft</strong> secara mandiri, mulai dari konfigurasi VPS Linux hingga manajemen komunitas. Saya juga aktif sebagai <strong>modder</strong> dalam pengembangan konten eksklusif untuk komunitas server.<br><br>
+        Fokus utama saya saat ini adalah pengembangan web dan rekayasa perangkat lunak, mengintegrasikan pengalaman teknis dari pengelolaan server ke dalam lingkup profesional.
+      </p>
+      <div class="sec" style="margin-top:48px;">Riwayat Pengalaman</div>
+      <div class="tl">
+        <div class="tl-item"><div class="tl-year">2025 — Sekarang</div><div class="tl-role">Siswa Jurusan PPLG</div><div class="tl-where">SMKN 7 Pekanbaru</div></div>
+        <div class="tl-item"><div class="tl-year">2023 — 2024</div><div class="tl-role">Modder & Plugin Developer</div><div class="tl-where">Server Publik Minecraft</div></div>
+        <div class="tl-item"><div class="tl-year">2022 — 2023</div><div class="tl-role">Server Developer</div><div class="tl-where">Server Roleplay FiveM</div></div>
+        <div class="tl-item"><div class="tl-year">2021</div><div class="tl-role">Eksplorasi Pemrograman</div><div class="tl-where">Pembelajaran Mandiri</div></div>
+      </div>
+    </div>
+    <div class="sidebar-col">
+      <div class="sec">Statistik</div>
+      <div class="stat"><div class="stat-n">3<em>+</em></div><div class="stat-l">Tahun Eksplorasi</div></div>
+      <div class="stat"><div class="stat-n">2<em>+</em></div><div class="stat-l">Server Dibangun</div></div>
+      <div class="stat" style="margin-bottom:44px;"><div class="stat-n">∞</div><div class="stat-l">Waktu Debugging</div></div>
+      <div class="sec">Informasi</div>
+      <div class="info-item"><div class="info-l">Nama Lengkap</div><div class="info-v">Arif Fajar</div></div>
+      <div class="info-item"><div class="info-l">Institusi</div><div class="info-v">SMKN 7 Pekanbaru</div></div>
+      <div class="info-item"><div class="info-l">Konsentrasi</div><div class="info-v">PPLG</div></div>
+      <div class="info-item"><div class="info-l">Domisili</div><div class="info-v">Pekanbaru, Riau</div></div>
+      <div class="info-item"><div class="info-l">Ketersediaan</div><div class="info-v">Terbuka untuk Kolaborasi</div></div>
+    </div>
+  </div>
+  <footer><span>© 2025 Arif Fajar</span><span>Pekanbaru, Riau</span></footer>
+</div>
+
+<div id="pg-work" class="page">
+  <div class="wk-hero">
+    <div>
+      <div class="kicker">Proyek Terpilih</div>
+      <h1 class="heading">Koleksi<br><em>Karya.</em></h1>
+    </div>
+    <div class="proj-count">05 proyek</div>
+  </div>
+  <button class="entry">
+    <div class="num">01</div>
+    <div>
+      <div class="e-title">Server Roleplay FiveM</div>
+      <p class="e-desc">Pengembangan dan pemeliharaan server FiveM. Meliputi pembuatan skrip Lua kustom, sistem ekonomi, manajemen inventaris, dan panel administrasi untuk kebutuhan komunitas.</p>
+      <div class="tags"><span class="tag">Lua</span><span class="tag">FiveM</span><span class="tag">MySQL</span><span class="tag">ESX / QBCore</span><span class="tag">Server Admin</span></div>
+    </div>
+    <div class="arr">↗</div>
+  </button>
+  <button class="entry">
+    <div class="num">02</div>
+    <div>
+      <div class="e-title">Server Publik Minecraft</div>
+      <p class="e-desc">Membangun infrastruktur server Minecraft dari tahap awal, mencakup setup VPS Linux, instalasi engine server, serta pengelolaan sistem peringkat dan ekonomi pemain.</p>
+      <div class="tags"><span class="tag">Paper/Spigot</span><span class="tag">Linux VPS</span><span class="tag">Plugin Config</span><span class="tag">Community</span></div>
+    </div>
+    <div class="arr">↗</div>
+  </button>
+  <button class="entry">
+    <div class="num">03</div>
+    <div>
+      <div class="e-title">Mod Kustom & Resource Pack</div>
+      <p class="e-desc">Berperan sebagai modder dengan menciptakan item kustom dan texture pack eksklusif. Menangani aspek desain aset hingga implementasi teknis JSON/NBT.</p>
+      <div class="tags"><span class="tag">Modding</span><span class="tag">Resource Pack</span><span class="tag">JSON/NBT</span><span class="tag">Texture Design</span></div>
+    </div>
+    <div class="arr">↗</div>
+  </button>
+  <button class="entry">
+    <div class="num">04</div>
+    <div>
+      <div class="e-title">Situs Portofolio</div>
+      <p class="e-desc">Website portofolio pribadi ini dikembangkan menggunakan standar HTML, CSS, dan JavaScript. Memiliki desain yang responsif dan siap untuk dipublikasikan.</p>
+      <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">GitHub Pages</span></div>
+    </div>
+    <div class="arr">↗</div>
+  </button>
+  <button class="entry" style="border-bottom:none;">
+    <div class="num">05</div>
+    <div>
+      <div class="e-title">Konfigurasi Home Server</div>
+      <p class="e-desc">Eksperimen infrastruktur menggunakan perangkat keras lama untuk menjalankan berbagai layanan mandiri (self-hosting) serta pengelolaan jaringan lokal.</p>
+      <div class="tags"><span class="tag">Linux</span><span class="tag">Self-hosting</span><span class="tag">Nginx</span><span class="tag">Networking</span></div>
+    </div>
+    <div class="arr">↗</div>
+  </button>
+  <footer><span>© 2025 Arif Fajar</span><span>Pekanbaru, Riau</span></footer>
+</div>
+
+<div id="pg-skills" class="page">
+  <div class="sk-hero">
+    <div>
+      <div class="kicker">Keahlian</div>
+      <h1 class="heading">Kapasitas<br><em>Teknis.</em></h1>
+    </div>
+    <p class="sk-intro">Berikut adalah daftar kompetensi yang saya terapkan secara praktis dalam berbagai pengembangan proyek.</p>
+  </div>
+  <div class="sk-body">
+    <div class="sk-main">
+      <div class="cat">
+        <div class="sec-ln">Pengelolaan Server Game</div>
+        <div class="skill-row"><span class="sname">Lua / FiveM Scripting</span><span class="slevel">Mahir</span><div class="strack"><div class="sfill" data-w="82"></div></div></div>
+        <div class="skill-row"><span class="sname">Minecraft Server & Modding</span><span class="slevel">Ahli</span><div class="strack"><div class="sfill" data-w="90"></div></div></div>
+        <div class="skill-row"><span class="sname">Plugin Configuration</span><span class="slevel">Mahir</span><div class="strack"><div class="sfill" data-w="85"></div></div></div>
+        <div class="skill-row"><span class="sname">Resource Pack & Texture</span><span class="slevel">Kompeten</span><div class="strack"><div class="sfill" data-w="70"></div></div></div>
+      </div>
+      <div class="cat">
+        <div class="sec-ln">Pengembangan Web</div>
+        <div class="skill-row"><span class="sname">HTML / CSS</span><span class="slevel">Kompeten</span><div class="strack"><div class="sfill" data-w="75"></div></div></div>
+        <div class="skill-row"><span class="sname">JavaScript</span><span class="slevel">Menengah</span><div class="strack"><div class="sfill" data-w="60"></div></div></div>
+        <div class="skill-row"><span class="sname">Node.js / Express</span><span class="slevel">Menengah</span><div class="strack"><div class="sfill" data-w="55"></div></div></div>
+      </div>
+      <div class="cat">
+        <div class="sec-ln">Sistem & Infrastruktur</div>
+        <div class="skill-row"><span class="sname">Linux Server Management</span><span class="slevel">Menengah</span><div class="strack"><div class="sfill" data-w="65"></div></div></div>
+        <div class="skill-row"><span class="sname">VPS Setup & Maintenance</span><span class="slevel">Menengah</span><div class="strack"><div class="sfill" data-w="62"></div></div></div>
+        <div class="skill-row"><span class="sname">Dasar Jaringan</span><span class="slevel">Pembelajaran</span><div class="strack"><div class="sfill" data-w="42"></div></div></div>
+      </div>
+    </div>
+    <div class="sk-side">
+      <div class="sec-ln" style="margin-bottom:22px;">Peralatan</div>
+      <div class="tool-item"><span class="tname">VS Code</span><span class="tbadge used">Utama</span></div>
+      <div class="tool-item"><span class="tname">Git & GitHub</span><span class="tbadge used">Utama</span></div>
+      <div class="tool-item"><span class="tname">HeidiSQL / MySQL</span><span class="tbadge used">Aktif</span></div>
+      <div class="tool-item"><span class="tname">FileZilla / SFTP</span><span class="tbadge used">Aktif</span></div>
+      <div class="tool-item"><span class="tname">SSH / Putty</span><span class="tbadge used">Aktif</span></div>
+      <div class="tool-item"><span class="tname">Figma</span><span class="tbadge">Menengah</span></div>
+      <div class="tool-item"><span class="tname">GIMP / Photoshop</span><span class="tbadge">Dasar</span></div>
+    </div>
+  </div>
+  <footer><span>© 2025 Arif Fajar</span><span>Pekanbaru, Riau</span></footer>
+</div>
+
+<div id="pg-certs" class="page">
+  <div class="sk-hero">
+    <div>
+      <div class="kicker">Pencapaian</div>
+      <h1 class="heading">Sertifikasi<br><em>Resmi.</em></h1>
+    </div>
+    <p class="sk-intro">Sertifikat yang diperoleh melalui pelatihan online dari lembaga internasional yang diakui secara global.</p>
+  </div>
+  <div class="cert-section">
+    <div class="sec-ln">Daftar Sertifikat</div>
+    <div class="cert-grid">
+      <a class="cert-card" href="cert-ibm-cybersecurity.pdf" target="_blank">
+        <img class="cert-img" src="cert-ibm-cybersecurity.jpg" alt="IBM Cybersecurity Fundamentals">
+        <div class="cert-info">
+          <div class="cert-issuer">IBM SkillsBuild</div>
+          <div class="cert-title">Cybersecurity Fundamentals</div>
+          <div class="cert-date">Diterbitkan: 13 April 2026 · Credly · Klik untuk buka PDF</div>
+        </div>
+      </a>
+      <a class="cert-card" href="cert-dqlab-python.jpg" target="_blank">
+        <img class="cert-img" src="cert-dqlab-python.jpg" alt="DQLab Introduction to Data Science with Python">
+        <div class="cert-info">
+          <div class="cert-issuer">DQLab × Xeratic × UMN</div>
+          <div class="cert-title">Introduction to Data Science with Python</div>
+          <div class="cert-date">Diterbitkan: 13 April 2026 · Klik untuk buka</div>
+        </div>
+      </a>
+    </div>
+  </div>
+  <footer><span>© 2025 Arif Fajar</span><span>Pekanbaru, Riau</span></footer>
+</div>
+
+<div id="pg-contact" class="page">
+  <div class="ct-wrap">
+    <div class="ct-left">
+      <div class="kicker">Hubungi Saya</div>
+      <div class="big">Ada hal yang ingin <em>didiskusikan?</em></div>
+      <p class="note">Saya terbuka untuk diskusi mengenai pengembangan server, pemrograman, atau peluang kolaborasi lainnya. Silakan hubungi saya melalui saluran di bawah ini.</p>
+      <a href="mailto:arifajar@gmail.com" class="email-link">arifajar@gmail.com</a>
+      <div class="soc-list">
+        <a href="https://github.com/" target="_blank" class="soc"><span class="sn">GitHub</span><span class="sh">@arifajar</span></a>
+        <a href="https://instagram.com/" target="_blank" class="soc"><span class="sn">Instagram</span><span class="sh">@arifajar</span></a>
+        <a href="#" class="soc"><span class="sn">Discord</span><span class="sh">arifajar</span></a>
+        <a href="https://wa.me/62" target="_blank" class="soc"><span class="sn">WhatsApp</span><span class="sh">+62 xxx xxxx xxxx</span></a>
+      </div>
+    </div>
+    <div class="ct-right">
+      <div class="fhead">Kirim Pesan</div>
+      <div class="fg"><label class="fl">Nama Lengkap</label><input class="fi" type="text" id="fn" placeholder="Masukkan nama Anda"></div>
+      <div class="fg"><label class="fl">Alamat Email</label><input class="fi" type="email" id="fe" placeholder="nama@email.com"></div>
+      <div class="fg"><label class="fl">Isi Pesan</label><textarea class="ft" id="fm" placeholder="Apa yang ingin Anda bicarakan?"></textarea></div>
+      <button class="fsub" onclick="sendMsg()">Kirim Pesan →</button>
+      <div class="ok" id="ok">Terima kasih telah menghubungi saya. Saya akan merespons pesan Anda sesegera mungkin.</div>
+    </div>
+  </div>
+  <footer><span>© 2025 Arif Fajar</span><span>Pekanbaru, Riau</span></footer>
+</div>
+
+<script>
+// ── NAVIGATION ──
+function go(name) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.nav-links button, .mob button').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById('pg-' + name).classList.add('active');
+  document.getElementById('n-' + name).classList.add('active');
+  document.getElementById('m-' + name).classList.add('active');
+  window.scrollTo(0, 0);
+  if (name === 'skills') setTimeout(animateBars, 350);
+}
+
+// ── HAMBURGER ──
+function toggleNav() {
+  document.getElementById('hbg').classList.toggle('open');
+  document.getElementById('mob').classList.toggle('show');
+}
+
+// ── SKILL BARS ──
+function animateBars() {
+  document.querySelectorAll('.sfill').forEach(function(b){ b.style.width = b.dataset.w + '%'; });
+}
+
+// ── CONTACT FORM ──
+function sendMsg() {
+  var n = document.getElementById('fn').value.trim();
+  var e = document.getElementById('fe').value.trim();
+  var m = document.getElementById('fm').value.trim();
+  if (!n || !e || !m) { alert('Harap lengkapi semua data terlebih dahulu.'); return; }
+  document.getElementById('ok').style.display = 'block';
+  document.getElementById('fn').value = '';
+  document.getElementById('fe').value = '';
+  document.getElementById('fm').value = '';
+}
+</script>
+</body>
+</html>
